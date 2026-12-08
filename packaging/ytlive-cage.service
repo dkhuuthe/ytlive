@@ -1,0 +1,33 @@
+# THỬ NGHIỆM: backend webview chạy trong compositor kiosk "cage" trên tty1.
+# Cần: apt install cage, và build ytlive với --features webview.
+[Unit]
+Description=ytlive - phát YouTube live (backend webview trong cage)
+Wants=network-online.target
+After=systemd-user-sessions.service network-online.target getty@tty1.service
+Conflicts=getty@tty1.service
+
+[Service]
+Type=simple
+User=ytlive
+Group=ytlive
+SupplementaryGroups=video render audio
+Environment=YTLIVE_CONFIG=/etc/ytlive.conf
+Environment=HOME=/var/lib/ytlive
+# Cho phép cage chạy khi không có bàn phím/chuột
+Environment=WLR_LIBINPUT_NO_DEVICES=1
+StateDirectory=ytlive
+PAMName=login
+TTYPath=/dev/tty1
+StandardInput=tty-force
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+UtmpIdentifier=tty1
+UtmpMode=user
+ExecStart=/usr/bin/cage -- /usr/local/bin/ytlive run
+Restart=always
+RestartSec=5
+RestartPreventExitStatus=2
+
+[Install]
+WantedBy=multi-user.target

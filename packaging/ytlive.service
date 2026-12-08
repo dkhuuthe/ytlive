@@ -1,0 +1,31 @@
+[Unit]
+Description=ytlive - phát YouTube live (backend mpv, xuất thẳng ra màn hình)
+Wants=network-online.target
+After=network-online.target sound.target
+
+[Service]
+Type=simple
+User=ytlive
+Group=ytlive
+SupplementaryGroups=video render audio
+Environment=YTLIVE_CONFIG=/etc/ytlive.conf
+Environment=HOME=/var/lib/ytlive
+StateDirectory=ytlive
+ExecStart=/usr/local/bin/ytlive run
+Restart=always
+RestartSec=5
+# Cấu hình sai (mã 2) thì không lặp lại vô ích
+RestartPreventExitStatus=2
+
+# Hardening nhẹ. Không dùng PrivateDevices vì cần /dev/dri, /dev/video*, /dev/snd.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
+
+# Giới hạn RAM (cần cgroup memory; xem README). Bỏ dấu # nếu hệ thống hỗ trợ.
+#MemoryHigh=380M
+#MemoryMax=430M
+
+[Install]
+WantedBy=multi-user.target
