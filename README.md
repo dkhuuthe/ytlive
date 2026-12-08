@@ -3,10 +3,6 @@
 Phát **một** YouTube live cố định trên Raspberry Pi Zero 2 W, chạy như service systemd ngay khi bật máy,
 tự khởi động lại khi mất luồng, khi sắp hết RAM, hoặc theo chu kỳ để chống phình bộ nhớ.
 
-> **Trạng thái:** mã được viết nhưng **chưa được biên dịch hay chạy thử trên Pi thật** (môi trường soạn
-> không có Rust toolchain). Hãy chạy `cargo test` trước, và dự kiến có thể phải sửa lỗi nhỏ khi build lần đầu,
-> nhất là backend `webview` (API của `wry`/`tao` đổi giữa các phiên bản).
-
 ## Hai backend
 
 | | `mpv` (mặc định) | `webview` (thử nghiệm) |
@@ -16,8 +12,7 @@ tự khởi động lại khi mất luồng, khi sắp hết RAM, hoặc theo ch
 | Độ ổn định | Có thể bị YouTube chặn/đổi cấu trúc; có dự phòng streamlink và yt-dlp | Đi đường chính thức, ít bị chặn hơn nhưng live tắt nhúng thì không phát được |
 | Build | Dễ, cross-compile được | Cần GTK/WebKit; nên build trên Pi 64-bit mạnh hơn |
 
-Không có cách nào hứa chắc "không bao giờ bị chặn". Backend `mpv` chỉ đọc dữ liệu công khai của trang video
-và không giả mạo token xác thực; nếu YouTube thay đổi thì nó sẽ lỗi cho tới khi cập nhật.
+
 
 ## Cấu trúc
 
@@ -117,6 +112,10 @@ YTLIVE_CONFIG=/etc/ytlive.conf ytlive check
 - **webview báo lỗi 153 hoặc không tải:** player yêu cầu Referer hợp lệ; mã dùng máy chủ cục bộ để cung cấp, nhưng chưa kiểm chứng
   với mọi phiên bản WebKitGTK. Live tắt nhúng cũng gây lỗi này.
 - **Cấu hình sai:** chương trình thoát với mã 2 và systemd không tự lặp lại; sửa file rồi `systemctl restart ytlive`.
+- **Giảm tải hiển thị:** đặt --drm-mode=1280x720 (hoặc thấp hơn nếu màn hình hỗ trợ), và thêm --sws-fast=yes --sws-scaler=fast-bilinear vào MPV_ARGS. Hai tùy chọn sau làm phóng hình rẻ hơn, đổi lại hình kém mượt về chất lượng.
+- **Thử độ phân giải thấp hơn:** đặt MAX_HEIGHT=240 rồi sudo systemctl restart ytlive. Nếu vẫn giật y như cũ thì decode không phải điểm nghẽn, mà là phóng hình hoặc mạng.
+- **Thử đường GPU (thử nghiệm, có thể không chạy trên Zero 2W):** thay --vo=drm bằng --vo=gpu --gpu-context=drm trong MPV_ARGS. Nếu mpv báo lỗi khởi tạo hoặc chậm hơn thì quay lại cấu hình cũ.
+- **Nguồn và mạng:** dùng nguồn 5V/2.5A trở lên với cáp ngắn tốt, đặt Pi gần router hoặc dùng adapter Ethernet USB.
 
 ## Bảo mật
 
