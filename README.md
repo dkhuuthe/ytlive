@@ -112,9 +112,9 @@ YTLIVE_CONFIG=/etc/ytlive.conf ytlive check
 - **webview báo lỗi 153 hoặc không tải:** player yêu cầu Referer hợp lệ; mã dùng máy chủ cục bộ để cung cấp, nhưng chưa kiểm chứng
   với mọi phiên bản WebKitGTK. Live tắt nhúng cũng gây lỗi này.
 - **Cấu hình sai:** chương trình thoát với mã 2 và systemd không tự lặp lại; sửa file rồi `systemctl restart ytlive`.
-- **Giảm tải hiển thị:** đặt --drm-mode=1280x720 (hoặc thấp hơn nếu màn hình hỗ trợ), và thêm --sws-fast=yes --sws-scaler=fast-bilinear vào MPV_ARGS. Hai tùy chọn sau làm phóng hình rẻ hơn, đổi lại hình kém mượt về chất lượng.
-- **Thử độ phân giải thấp hơn:** đặt MAX_HEIGHT=240 rồi sudo systemctl restart ytlive. Nếu vẫn giật y như cũ thì decode không phải điểm nghẽn, mà là phóng hình hoặc mạng.
-- **Thử đường GPU (thử nghiệm, có thể không chạy trên Zero 2W):** thay --vo=drm bằng --vo=gpu --gpu-context=drm trong MPV_ARGS. Nếu mpv báo lỗi khởi tạo hoặc chậm hơn thì quay lại cấu hình cũ.
+- **Giảm tải hiển thị:** đặt ´--drm-mode=1280x720´ (hoặc thấp hơn nếu màn hình hỗ trợ), và thêm ´--sws-fast=yes --sws-scaler=fast-bilinear´ vào MPV_ARGS. Hai tùy chọn sau làm phóng hình rẻ hơn, đổi lại hình kém mượt về chất lượng.
+- **Thử độ phân giải thấp hơn:** đặt ´MAX_HEIGHT=240´ rồi ´sudo systemctl restart ytlive´. Nếu vẫn giật y như cũ thì decode không phải điểm nghẽn, mà là phóng hình hoặc mạng.
+- **Thử đường GPU (thử nghiệm, có thể không chạy trên Zero 2W):** thay ´--vo=drm´ bằng ´--vo=gpu --gpu-context=drm´ trong ´MPV_ARGS´. Nếu mpv báo lỗi khởi tạo hoặc chậm hơn thì quay lại cấu hình cũ.
 - **Nguồn và mạng:** dùng nguồn 5V/2.5A trở lên với cáp ngắn tốt, đặt Pi gần router hoặc dùng adapter Ethernet USB.
 
 ## Bảo mật
